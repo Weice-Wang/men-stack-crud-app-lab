@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create a Trip</title>
+</head>
+
+<body>
+  <h1>Creata a New Trip!</h1>
+  <form action="/trips" method="POST">
+    <label for="destination">Destination:</label>
+    <input type="text" name="destination" id="destination">
+
+    <label for="year">Year to visit:</label>
+    <input type="number" name="year" id="year">
+
+    <label for="activities">Dream Activities:</label>
+    <input type="text" name="activities" id="activities" placeholder="e.g., eat tapas, visit museum">
+
+    <label for="haveBeenThere">Have you been there?</label>
+    <input type="checkbox" name="haveBeenThere" id="haveBeenThere">
+
+
+    <button type="submit">Add Trip</button>
+  </form>
+</body>
+
+</html>
