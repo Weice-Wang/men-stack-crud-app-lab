@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Update trip</title>
+</head>
+
+<body>
+  <a href="/">Home Page</a>
+  <h1>Edit Trip </h1>
+  <form action="/trips/<%=trip._id%>?_method=PUT" method="POST">
+    <label for="destination">Destination:</label>
+    <input type="text" name="destination" id="destination" value="<%= trip.destination %>">
+
+    <label for="year">Year to visit:</label>
+    <input type="number" name="year" id="year" value="<%= trip.year %>">
+
+    <label for="activities">Dream Activities:</label>
+    <input type="text" name="activities" id="activities" value="<%= trip.activities %>">
+
+    <label for="haveBeenThere">Have you been there?</label>
+    <input type="checkbox" name="haveBeenThere" id="haveBeenThere" <% if (trip.haveBeenThere) { %> checked <% } %>>
+
+
+    <button type="submit">Update Trip</button>
+
+  </form>
+</body>
+
+</html>

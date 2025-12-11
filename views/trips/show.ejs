@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%=trip.destination %></title>
+</head>
+
+<body>
+  <a href="/trips">All Trips</a>
+  <h1><%=trip.destination %></h1>
+  <ul>
+    <li>Year to Visit: <%= trip.year %></li>
+    <li>Activities: <%= trip.activities %></li>
+    <% if (trip.haveBeenThere) { %>
+    <li>Yes, I have been there before!</li>
+    <% } else { %>
+    <li>No, I haven't been there before!</li>
+    <% } %>
+  </ul>
+  <form action="/trips/<%= trip._id %>?_method=DELETE" method="POST">
+    <button type="submit">Delete This Trip %></button>
+  </form>
+  <a href="/trips/<%= trip._id%>/edit">Edit <%= trip.destination %></a>
+</body>
+
+</html>
