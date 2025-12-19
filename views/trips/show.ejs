@@ -5,10 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%=trip.destination %></title>
+  <link rel="stylesheet" href="/stylesheets/style.css" />
 </head>
 
 <body>
-  <a href="/trips">All Trips</a>
+  <%- include('../partials/nav') %>
   <h1><%=trip.destination %></h1>
   <ul>
     <li>Year to Visit: <%= trip.year %></li>

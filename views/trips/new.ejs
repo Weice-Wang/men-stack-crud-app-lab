@@ -5,27 +5,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Create a Trip</title>
+  <link rel="stylesheet" href="/stylesheets/style.css" />
 </head>
 
 <body>
-  <a href="/trips">All Trips</a>
+  <%- include('../partials/nav') %>
   <h1>Creata a New Trip!</h1>
   <form action="/trips" method="POST">
-    <label for="destination">Destination:</label>
-    <input type="text" name="destination" id="destination">
-
-    <label for="year">Year to visit:</label>
-    <input type="number" name="year" id="year">
-
-    <label for="activities">Dream Activities:</label>
-    <input type="text" name="activities" id="activities" placeholder="e.g., eat tapas, visit museum">
-
-    <label for="haveBeenThere">Have you been there?</label>
-    <input type="checkbox" name="haveBeenThere" id="haveBeenThere">
-
-
+    <div>
+      <label for="destination">Destination:</label>
+      <input type="text" name="destination" id="destination">
+    </div>
+    <div>
+      <label for="year">Year to visit:</label>
+      <input type="number" name="year" id="year">
+    </div>
+    <div>
+      <label for="activities">Dream Activities:</label>
+      <small>(e.g., eat tapas, visit museum)</small>
+      <input type="text" name="activities" id="activities">
+    </div>
+    <div>
+      <label for="haveBeenThere">Have you been there?</label>
+      <input type="checkbox" name="haveBeenThere" id="haveBeenThere">
+    </div>
     <button type="submit">Add Trip</button>
-
   </form>
 </body>
 

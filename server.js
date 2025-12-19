@@ -5,6 +5,7 @@ dotenv.config();
 const mongoose = require("mongoose");
 const methodOverride = require("method-override"); // PUT, DELETE method to override the POST
 const morgan = require("morgan"); //
+const path = require("path");
 
 // GLOBAL VARIABLE
 const app = express();
@@ -16,6 +17,7 @@ mongoose.connection.on("connected", () => {
 });
 
 const Trip = require("./models/trip.js");
+const authController = require("./controllers/auth.js");
 
 app.listen(PORT, () => {
   console.log(`Listening on port ${PORT}`);
@@ -26,6 +28,9 @@ app.listen(PORT, () => {
 app.use(express.urlencoded({ extended: false })); //// Parse form data and add it to req.body
 app.use(methodOverride("_method")); // Allow HTML forms to use PUT and DELETE (via ?_method=PUT)
 app.use(morgan("dev")); // Log incoming requests (method, URL, status)
+// new code below this line
+app.use(express.static(path.join(__dirname, "public")));
+app.use("/auth", authController);
 
 // HOME ROUTES
 app.get("/", (req, res) => {
