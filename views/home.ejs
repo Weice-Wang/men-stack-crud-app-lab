@@ -13,6 +13,15 @@
   <h1>Plan Your Trips</h1>
   <P>An application for colletcting and planning trips</P>
 
+  <% if (user) { %>
+  <h3>Welcome to the app, <%= user.username %></h3>
+  <a href="/auth/sign-out">Sign out</a>
+  <% } else { %>
+  <h3>Welcome to the app, guest.</h3>
+  <p>
+    <a href="/auth/sign-up">Sign up</a> or <a href="/auth/sign-in">sign in</a>.
+  </p>
+  <% } %>
   <img class="trip-pic1" src="https://cdn.dribbble.com/userupload/22542994/file/original-df9e45a54ba81870dca9f31b662d0dd3.gif" alt="happy trip" />
 </body>
 <footer>Image by <a href="https://dribbble.com/shots/4161554-Roadtrip">Dribbble</a></footer>

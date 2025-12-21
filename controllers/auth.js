@@ -35,4 +35,23 @@ router.post("/sign-in", async (req, res) => {
   if (!userInDatabase) {
     return res.send("Login failed. Please try again.");
   }
+  const validPassword = bcrypt.compareSync(
+    req.body.password,
+    userInDatabase.password
+  );
+  if (!validPassword) {
+    return res.send(
+      "Login failed. Passowrd or Username is incorrect. Please try again."
+    );
+  }
+  req.session.user = {
+    username: userInDatabase.username,
+    _id: userInDatabase._id,
+  };
+  res.redirect("/");
+});
+
+router.get("/sign-out", (req, res) => {
+  req.session.destroy();
+  res.redirect("/");
 });
